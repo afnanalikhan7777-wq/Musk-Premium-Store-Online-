@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d241b">
+<title>MUSK — Luxury Musk Connoisseur</title>
+<style>
+:root{--green:#0d241b;--gold:#c6a15b;--cream:#f6f1e8;--ink:#26342c;--muted:#827b70}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:radial-gradient(circle at 50% 0,#234536,var(--green) 65%);color:#f7e7bd;text-align:center;padding:34px 18px 30px}
+.logo{font-size:42px;letter-spacing:12px;margin:0;color:#e4c47e}.tag{font-size:10px;letter-spacing:4px;color:#d8c18f;margin:8px 0 22px}
+header p{font-size:14px;color:#e9ddc4;margin:0 auto;max-width:560px;line-height:1.7}
+nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:13px;background:#102a20;position:sticky;top:0;z-index:3}
+nav a{color:#f4dfb1;text-decoration:none;font-size:12px;letter-spacing:1px}
+main{max-width:1180px;margin:auto;padding:32px 18px 70px}
+.intro{text-align:center;margin:4px auto 26px}.eyebrow{font-size:10px;letter-spacing:4px;color:#a1844e}.intro h1{font-size:clamp(27px,4vw,40px);font-weight:400;margin:10px 0}.intro p{color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:24px 0}
+input{padding:12px 14px;border:1px solid #ddd2c0;background:#fffdf9;border-radius:3px;font:14px Georgia;min-width:220px;flex:1;max-width:360px}
+.cart-summary{font-size:13px;color:#665b4a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.card{background:#fffdf9;padding:10px 10px 15px;border:1px solid #eee6da;box-shadow:0 5px 18px #2b24100a}
+.card img{width:100%;aspect-ratio:1.06;object-fit:cover;display:block;background:#eee}
+.no{font-size:9px;letter-spacing:3px;color:#b49a67;margin:12px 2px 4px}
+h2{font-size:20px;font-weight:400;margin:0 2px 6px}
+.notes{font-size:12px;font-style:italic;color:#8b8277;margin:0 2px 12px;min-height:30px}
+.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee5d7;padding:10px 2px 0;gap:8px}
+.spec{font-size:10px;color:#918779;line-height:1.5}.price{font-size:17px;white-space:nowrap}
+button{cursor:pointer;border:0;background:var(--green);color:#f7e7bd;padding:10px 13px;font:12px Georgia;letter-spacing:.5px}
+button:hover{background:#294b3a}.add{margin-top:10px;width:100%}
+.checkout{background:#fffdf9;border:1px solid #e7dece;padding:24px;margin:42px auto 0;max-width:720px}
+.checkout h2{text-align:center;margin-bottom:8px}.checkout p{text-align:center;color:var(--muted);font-size:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.fields input{max-width:none;width:100%;min-width:0}.fields .wide{grid-column:1/-1}
+#orderList{font-size:13px;line-height:1.8;background:#f7f2e9;padding:12px;min-height:42px;white-space:pre-line}
+#send{width:100%;padding:14px;font-size:14px;background:#176b42}
+footer{text-align:center;background:var(--green);color:#d9c69e;padding:26px 16px;font-size:12px;line-height:1.8}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}h2{font-size:17px}.card{padding:7px}.notes{min-height:42px}.bottom{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:34px;letter-spacing:8px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="logo">MUSK</div><div class="tag">LUXURY MUSK CONNOISSEUR</div>
+  <p>Thoughtfully styled candles, beautiful fragrances and warm moments.<br>Explore the collection and order directly on WhatsApp.</p>
+</header>
+<nav><a href="#collection">COLLECTION</a><a href="#checkout">ORDER</a><a href="#contact">CONTACT</a></nav>
+<main>
+<section class="intro" id="collection"><div class="eyebrow">THE COLLECTION</div><h1>Find Your Favourite Glow</h1><p>Small-batch soy wax candles · Select a candle and add it to your order</p></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Search candles or fragrance..." aria-label="Search candles"><div class="cart-summary">Your basket: <strong id="count">0</strong> item(s) · <strong id="total">₹0</strong></div></div>
+<div class="grid" id="grid"></div>
+<section class="checkout" id="checkout">
+<h2>Complete Your Order</h2><p>Your order request will be sent to MUSK on WhatsApp.</p>
+<div id="orderList">Your basket is empty. Add candles from the collection above.</div>
+<div class="fields">
+<input id="customer" placeholder="Your name *" autocomplete="name">
+<input id="phone" placeholder="Your phone number *" inputmode="tel">
+<input id="address" class="wide" placeholder="Full delivery address with PIN code *">
+<input id="note" class="wide" placeholder="Any note (optional)">
+</div>
+<button id="send">SEND ORDER ON WHATSAPP</button>
+</section>
+</main>
+<footer id="contact">MUSK · LUXURY MUSK CONNOISSEUR<br>For orders & enquiries: +91 82353 04256<br><small>Prices and product details are as shown in the supplied catalogue. Delivery charges, payment and availability can be confirmed on WhatsApp.</small></footer>
+<script>
+const products = [{"id": 1, "name": "Ocean Breeze", "notes": "Sea salt, cool aqua, warm sand", "specs": "200 g glass · about 40 hrs", "price": 339, "image": "images/01.jpg"}, {"id": 2, "name": "Seaside Starfish", "notes": "Sea mist, driftwood, coconut water", "specs": "200 g glass · about 40 hrs", "price": 349, "image": "images/02.jpg"}, {"id": 3, "name": "Rosebud Bloom", "notes": "Soft rose, white peony, powdery musk", "specs": "200 g glass · about 40 hrs", "price": 349, "image": "images/03.jpg"}, {"id": 4, "name": "Lavender Fields", "notes": "Lavender, lilac, a touch of vanilla", "specs": "200 g glass · about 40 hrs", "price": 279, "image": "images/04.jpg"}, {"id": 5, "name": "Daisy Glow", "notes": "Chamomile, honey, fresh linen", "specs": "180 g ribbed jar · about 35 hrs", "price": 249, "image": "images/05.jpg"}, {"id": 6, "name": "Pink Rose Garden", "notes": "Damask rose, peony, sweet petals", "specs": "200 g glass · about 40 hrs", "price": 369, "image": "images/06.jpg"}, {"id": 7, "name": "Lemon Blossom", "notes": "Lemon zest, white blossom, green tea", "specs": "200 g glass · about 40 hrs", "price": 349, "image": "images/07.jpg"}, {"id": 8, "name": "Golden Meadow", "notes": "Amber, dried wildflowers, warm woods", "specs": "200 g glass · about 40 hrs", "price": 329, "image": "images/08.jpg"}, {"id": 9, "name": "Lavender Layers", "notes": "Lavender, white tea, soft musk", "specs": "200 g glass · about 40 hrs", "price": 339, "image": "images/09.jpg"}, {"id": 10, "name": "Cloud Bubble", "notes": "Vanilla, cotton, sweet cream", "specs": "120 g sculpted · about 25 hrs", "price": 269, "image": "images/10.jpg"}, {"id": 11, "name": "Pink Petal", "notes": "Rose petals, raspberry, soft amber", "specs": "200 g ribbed glass · about 40 hrs", "price": 329, "image": "images/11.jpg"}, {"id": 12, "name": "Eucalyptus Mist", "notes": "Eucalyptus, mint, fresh rain", "specs": "200 g glass · about 40 hrs", "price": 349, "image": "images/12.jpg"}, {"id": 13, "name": "Coconut Rose", "notes": "Coconut, rose, wooden crackle wick", "specs": "250 g coconut shell · about 50 hrs", "price": 449, "image": "images/13.jpg"}, {"id": 14, "name": "Chamomile Calm", "notes": "Chamomile, honeyed hay, white tea", "specs": "180 g ribbed jar · about 35 hrs", "price": 349, "image": "images/14.jpg"}, {"id": 15, "name": "Strawberry Parfait", "notes": "Ripe strawberry, vanilla cream", "specs": "200 g glass · about 40 hrs", "price": 359, "image": "images/15.jpg"}, {"id": 16, "name": "Pearl Shell", "notes": "Sea orchid, white pearl, soft musk", "specs": "100 g sculpted shell · about 20 hrs", "price": 499, "image": "images/16.jpg"}, {"id": 17, "name": "Vanilla Cotton", "notes": "Creamy vanilla, clean cotton, soft musk", "specs": "200 g jar · about 40 hrs", "price": 269, "image": "images/17.jpg"}, {"id": 18, "name": "Orange Blossom", "notes": "Sweet orange, neroli, a hint of honey", "specs": "200 g glass · about 40 hrs", "price": 269, "image": "images/18.jpg"}, {"id": 19, "name": "Lilac Dream", "notes": "Fresh lilac, powdery orchid, light musk", "specs": "200 g glass · about 40 hrs", "price": 279, "image": "images/19.jpg"}, {"id": 20, "name": "Rose Mint Hearts", "notes": "Damask rose, cool peppermint", "specs": "200 g glass · about 40 hrs", "price": 289, "image": "images/20.jpg"}, {"id": 21, "name": "Masala Chai", "notes": "Cardamom, cinnamon, ginger, warm tea", "specs": "180 g tumbler · about 35 hrs", "price": 269, "image": "images/21.jpg"}, {"id": 22, "name": "Cappuccino", "notes": "Roasted coffee, steamed milk, vanilla", "specs": "200 g glass · about 40 hrs", "price": 289, "image": "images/22.jpg"}, {"id": 23, "name": "Lavender Linen", "notes": "Lavender, fresh linen, white tea", "specs": "200 g glass · about 40 hrs", "price": 269, "image": "images/23.jpg"}, {"id": 24, "name": "Ruby Berry", "notes": "Ripe strawberry, vanilla cream", "specs": "200 g glass · about 40 hrs", "price": 369, "image": "images/24.jpg"}, {"id": 25, "name": "Matcha Latte", "notes": "Green tea, matcha, oat milk", "specs": "200 g glass · about 40 hrs", "price": 329, "image": "images/25.jpg"}, {"id": 26, "name": "Lavender Cream Parfait", "notes": "Lavender, whipped vanilla, blackberry", "specs": "250 g triple-wick · about 55 hrs", "price": 379, "image": "images/26.jpg"}, {"id": 27, "name": "Tulip Garden", "notes": "Fresh tulip, green stem, soft musk", "specs": "200 g glass · about 40 hrs", "price": 359, "image": "images/27.jpg"}, {"id": 28, "name": "Ocean Drift", "notes": "Sea breeze, blue water, white musk", "specs": "200 g gel glass · about 40 hrs", "price": 449, "image": "images/28.jpg"}, {"id": 29, "name": "White Cloud", "notes": "Soft cotton, vanilla, warm amber", "specs": "200 g gel glass · about 40 hrs", "price": 449, "image": "images/29.jpg"}];
+const basket = {};
+const rupees = n => "₹" + n.toLocaleString("en-IN");
+const grid = document.getElementById("grid");
+function draw(list=products){
+ grid.innerHTML=list.map(p=>`<article class="card">
+ <img src="${p.image}" alt="${p.name}" loading="lazy">
+ <div class="no">NO. ${String(p.id).padStart(2,"0")}</div><h2>${p.name}</h2>
+ <p class="notes">${p.notes}</p><div class="bottom"><span class="spec">${p.specs}</span><span class="price">${rupees(p.price)}</span></div>
+ <button class="add" onclick="add(${p.id})">ADD TO ORDER</button></article>`).join("");
+}
+function add(id){basket[id]=(basket[id]||0)+1;update()}
+function change(id,delta){basket[id]=(basket[id]||0)+delta;if(basket[id]<=0)delete basket[id];update()}
+function update(){
+ const ids=Object.keys(basket);let qty=0,total=0;
+ ids.forEach(id=>{const p=products.find(x=>x.id==id);qty+=basket[id];total+=p.price*basket[id]});
+ document.getElementById("count").textContent=qty;
+ document.getElementById("total").textContent=rupees(total);
+ document.getElementById("orderList").innerHTML=ids.length?ids.map(id=>{const p=products.find(x=>x.id==id);return `<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e7dece;padding:5px 0"><span>${p.name} × ${basket[id]} — ${rupees(p.price*basket[id])}</span><span><button onclick="change(${id},-1)">−</button> <button onclick="change(${id},1)">+</button></span></div>`}).join("")+`<strong style="display:block;text-align:right;padding-top:10px">Total: ${rupees(total)}</strong>`:"Your basket is empty. Add candles from the collection above.";
+}
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();draw(products.filter(p=>(p.name+" "+p.notes).toLowerCase().includes(q)))});
+document.getElementById("send").addEventListener("click",()=>{
+ const ids=Object.keys(basket);if(!ids.length){alert("Please add at least one candle to your order.");return}
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),note=document.getElementById("note").value.trim();
+ if(!name||!phone||!address){alert("Please fill your name, phone number and full delivery address.");return}
+ let total=0;const lines=ids.map(id=>{const p=products.find(x=>x.id==id);total+=p.price*basket[id];return `• ${p.name} (No. ${p.id}) x ${basket[id]} = ${rupees(p.price*basket[id])}`});
+ const msg=`Hello MUSK! I would like to place an order.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ADelivery address: ${encodeURIComponent(address)}%0A%0AItems:%0A${encodeURIComponent(lines.join("\n"))}%0A%0AEstimated total: ${encodeURIComponent(rupees(total))}${note?"%0ANote: "+encodeURIComponent(note):""}%0A%0APlease confirm availability, delivery charges and payment details.`;
+ window.open("https://wa.me/918235304256?text="+msg,"_blank");
+});
+draw();
+</script>
+</body></html>
